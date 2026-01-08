@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Date Edit - Free Tool</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-calendar-alt"></i> Quick Date Edit</h1>
+            <p class="tagline">Change a date on any PNG image in seconds. No signup. Free.</p>
+        </header>
+
+        <main>
+            <!-- Step 1: Upload -->
+            <div class="card" id="upload-card">
+                <h2><i class="fas fa-cloud-upload-alt"></i> 1. Upload Your Image</h2>
+                <p>Select a PNG image from your computer. We don't store your files.</p>
+                <div class="upload-zone" id="drop-zone">
+                    <i class="fas fa-file-image"></i>
+                    <p>Drag & drop your PNG here, or <span class="browse-link">browse</span></p>
+                    <input type="file" id="file-input" accept="image/png">
+                </div>
+                <p class="file-info" id="file-info"></p>
+            </div>
+
+            <!-- Step 2: Edit (Initially Hidden) -->
+            <div class="card hidden" id="editor-card">
+                <h2><i class="fas fa-edit"></i> 2. Click & Edit the Date</h2>
+                <p>Click directly on the old date in the image below. Type the new date and click 'Apply'.</p>
+                
+                <div class="editor-wrapper">
+                    <!-- Image Preview Canvas -->
+                    <div class="image-container">
+                        <canvas id="image-canvas"></canvas>
+                        <div class="canvas-instruction">Click on a date to edit it</div>
+                    </div>
+                    
+                    <!-- Edit Controls -->
+                    <div class="controls">
+                        <div class="control-group">
+                            <label for="new-date"><i class="fas fa-font"></i> New Date:</label>
+                            <input type="text" id="new-date" placeholder="e.g., January 15, 2024">
+                            <small>Type the exact date you want to appear.</small>
+                        </div>
+                        <div class="button-group">
+                            <button id="apply-btn" class="btn primary"><i class="fas fa-check"></i> Apply Change</button>
+                            <button id="reset-btn" class="btn secondary"><i class="fas fa-redo"></i> Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Download (Initially Hidden) -->
+            <div class="card hidden" id="download-card">
+                <h2><i class="fas fa-download"></i> 3. Download Your Edited Image</h2>
+                <p>Your image is ready! The date has been updated.</p>
+                <div class="download-area">
+                    <div class="image-preview-small">
+                        <canvas id="result-canvas"></canvas>
+                    </div>
+                    <a id="download-link" class="btn success" download="edited-image.png">
+                        <i class="fas fa-file-download"></i> Download PNG
+                    </a>
+                    <button id="new-edit-btn" class="btn secondary"><i class="fas fa-plus"></i> Edit Another</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p><strong>How is this free?</strong> This is a test tool. If people find it useful, a pro version with more features may be created.</p>
+            <p class="disclaimer"><i class="fas fa-exclamation-triangle"></i> <strong>Use responsibly:</strong> Only edit documents you have the right to modify. Do not use for fraudulent purposes.</p>
+            <p class="feedback">Found a bug or have an idea? Let me know on <a href="https://www.reddit.com/r/SideProject/" target="_blank">Reddit</a>.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
